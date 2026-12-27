@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom</title>
+
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Smart Classroom</h1>
+    <p>Your timetable and lecture reminder system</p>
+</header>
+
+<main>
+
+    <section class="card">
+        <h2>📅 Select Date</h2>
+
+        <form action="/" method="GET">
+            <input type="date" name="date" value="{{ selected_date }}" required>
+            <button type="submit">View Timetable</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>🔔 Lecture Reminders</h2>
+
+        <p>Get reminders 5, 3 and 2 minutes before lectures.</p>
+
+        <button type="button" id="enableNotifications">
+            Enable Notifications
+        </button>
+
+        <p id="notificationStatus">
+            Notifications are not enabled yet.
+        </p>
+
+        <div id="upcoming">
+            Checking upcoming lectures...
+        </div>
+
+        <p>
+            Keep this website open for automatic reminders.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>📄 Upload Timetable PDF</h2>
+
+        <form action="/upload_timetable"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select timetable PDF</label>
+            <input type="file" name="timetable" accept=".pdf" required>
+
+            <button type="submit">Upload Timetable</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('read_pdf') }}">Preview PDF</a>
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>🗓️ Weekly Timetable — {{ selected_day }}</h2>
+
+        {% if weekly_lectures %}
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Subject</th>
+                        <th>Batch</th>
+                        <th>Type</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for lecture in weekly_lectures %}
+
+                    <tr
+                        data-lecture
+                        data-id="weekly-{{ lecture.id }}"
+                        data-subject="{{ lecture.subject }}"
+                        data-start="{{ lecture.start_time }}"
+                        data-end="{{ lecture.end_time }}"
+                        data-room="{{ lecture.room }}"
+                        data-batch="{{ lecture.batch }}"
+                    >
+                        <td>{{ lecture.start_time }} - {{ lecture.end_time }}</td>
+                        <td>{{ lecture.subject }}</td>
+                        <td>{{ lecture.batch or "-" }}</td>
+                        <td>{{ lecture.lecture_type or "-" }}</td>
+                        <td>{{ lecture.room or "-" }}</td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <p>No imported lectures for {{ selected_day }}.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>➕ Add Lecture Manually</h2>
+
+        <form action="/add" method="POST">
+
+            <label>Subject</label>
+            <input type="text" name="subject" required>
+
+            <label>Start Time</label>
+            <input type="time" name="start_time" required>
+
+            <label>End Time</label>
+            <input type="time" name="end_time" required>
+
+            <label>Room</label>
+            <input type="text" name="room" required>
+
+            <label>Batch</label>
+            <input type="text" name="batch" required>
+
+            <label>Division</label>
+            <input type="text" name="division" required>
+
+            <input type="hidden" name="lecture_date" value="{{ selected_date }}">
+
+            <button type="submit">Add Lecture</button>
+        </form>
+    </section>
+
+    <section class="card">
+        
+<section class="card">
+    <h2>📚 Manual Lectures — {{ selected_date }}</h2>
+
+    {% if lectures %}
+
+        {% for lecture in lectures %}
+
+        <div class="lecture"
+             data-lecture
+             data-id="manual-{{ lecture.id }}"
+             data-subject="{{ lecture.subject }}"
+             data-start="{{ lecture.start_time }}"
+             data-end="{{ lecture.end_time }}"
+             data-room="{{ lecture.room }}"
+             data-batch="{{ lecture.batch }}">
+
+            <h3>{{ lecture.subject }}</h3>
+
+            <p>🕒 {{ lecture.start_time }} - {{ lecture.end_time }}</p>
+            <p>📍 Room: {{ lecture.room }}</p>
+            <p>👥 Batch: {{ lecture.batch }}</p>
+            <p>🏫 Division: {{ lecture.division }}</p>
+
+            <form action="{{ url_for('delete_lecture', lecture_id=lecture.id) }}"
+                  method="POST">
+
+                <button type="submit">Delete Lecture</button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+        <p>No manually added lectures for this date.</p>
+    {% endif %}
+</section>
+
+</main>
+
+<footer>
+    <p>Smart Classroom Schedule & Reminder System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
