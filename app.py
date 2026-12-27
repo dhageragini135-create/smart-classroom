@@ -404,11 +404,9 @@ def delete_lecture(lecture_id):
     return redirect(url_for("home"))
 
 
-# START APPLICATION
+# Create database tables when app starts
+create_table()
+
 if __name__ == "__main__":
-
-    create_table()
-
     print("Project folder:", BASE_DIR)
-
     app.run(host="0.0.0.0", port=5000, debug=True)
