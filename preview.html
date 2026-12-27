@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Timetable Preview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📅 Smart Classroom Timetable</h1>
+    <p>ET-D Weekly Timetable Preview</p>
+</header>
+
+<main>
+
+    <section class="card">
+
+        <h2>Extracted Lectures</h2>
+
+        <p>
+            Total entries:
+            <strong>{{ timetable_data|length }}</strong>
+        </p>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Subject</th>
+                        <th>Batch</th>
+                        <th>Type</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in timetable_data %}
+
+                    <tr>
+                        <td>{{ item.day }}</td>
+                        <td>{{ item.start_time }}</td>
+                        <td>{{ item.end_time }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.batch }}</td>
+                        <td>{{ item.lecture_type }}</td>
+                        <td>{{ item.room }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7">No lectures found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <form action="{{ url_for('import_timetable') }}"
+              method="POST"
+              onsubmit="return confirm('Import this timetable into your database?');"
+              style="margin-top:20px;">
+
+            <button type="submit">
+                Import Timetable
+            </button>
+
+        </form>
+
+        <p style="margin-top:15px;">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

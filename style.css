@@ -1,0 +1,204 @@
+
+/* General settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f9;
+    color: #263445;
+}
+
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #17365d, #2878b5);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 15px;
+    color: #dceaff;
+}
+
+
+/* Main container */
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+
+/* Cards */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    color: #17365d;
+    margin-bottom: 20px;
+    font-size: 22px;
+
+    border-bottom: 2px solid #e7edf5;
+    padding-bottom: 12px;
+}
+
+
+/* Labels */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+/* Input fields */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6e2;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #2878b5;
+    box-shadow: 0 0 5px rgba(40, 120, 181, 0.2);
+}
+
+
+/* Buttons */
+
+button {
+    background: #2878b5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #17365d;
+    transform: translateY(-1px);
+}
+
+
+/* Lecture cards */
+
+.lecture {
+    background: #f5f9ff;
+    border-left: 5px solid #2878b5;
+    padding: 20px;
+    margin-top: 18px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.lecture:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.lecture h3 {
+    color: #1769aa;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.lecture p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #46576a;
+}
+
+
+/* Delete button */
+
+.delete {
+    background: #e74c3c;
+}
+
+.delete:hover {
+    background: #c0392b;
+}
+
+
+/* Upcoming lecture */
+
+#upcoming {
+    background: #e8f3ff;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #2878b5;
+}
+
+#upcoming h3 {
+    color: #17365d;
+    margin-bottom: 8px;
+}
+
+#upcoming p {
+    margin-top: 6px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    main {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
